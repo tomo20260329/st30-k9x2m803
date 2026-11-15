@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>★☆ ST-30 配布ページ ☆★</title>
+  <style>
+    body {
+      background-color: #e6eef8;
+      background-image: linear-gradient(90deg, rgba(255,255,255,.5) 50%, transparent 50%),
+                        linear-gradient(rgba(255,255,255,.5) 50%, transparent 50%);
+      background-size: 20px 20px;
+      color: #222222;
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", "Hiragino Kaku Gothic ProN", sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      margin: 10px;
+    }
+
+    a:link { color: #0000ee; }
+    a:visited { color: #551a8b; }
+    a:hover { color: #ff0000; background-color: #ffffcc; }
+
+    .main-table {
+      width: 720px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 2px ridge #7799cc;
+      border-collapse: collapse;
+    }
+
+    .auth-table {
+      width: 440px;
+      margin: 60px auto;
+      background-color: #ffffff;
+      border: 2px ridge #7799cc;
+      border-collapse: collapse;
+    }
+
+    .main-table td, .auth-table td {
+      padding: 8px 12px;
+      border: 1px solid #99bbee;
+    }
+
+    .header-cell {
+      background: linear-gradient(to bottom, #336699, #113366);
+      color: #ffffff;
+      text-align: center;
+      padding: 15px !important;
+    }
+
+    .site-title {
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 0px #000000;
+      margin: 0;
+    }
+
+    .section-bar {
+      background-color: #ccddee;
+      color: #003366;
+      font-weight: bold;
+      border-left: 6px solid #336699 !important;
+      padding: 4px 8px !important;
+    }
+
+    .dl-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      background-color: #f9fcff;
+    }
+
+    .dl-table th, .dl-table td {
+      border: 1px solid #88aadd;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .dl-table th {
+      background-color: #ddeeff;
+      width: 140px;
+      color: #003366;
+    }
+
+    .old-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 12px;
+      background-color: #fafafa;
+    }
+
+    .old-table th, .old-table td {
+      border: 1px solid #99bbee;
+      padding: 5px 8px;
+    }
+
+    .old-table th {
+      background-color: #e6f0fa;
+      color: #003366;
+      text-align: center;
+    }
+
+    .dl-btn {
+      display: inline-block;
+      background-color: #eeeeee;
+      color: #000000 !important;
+      font-weight: bold;
+      text-decoration: none;
+      padding: 4px 14px;
+      border: 2px outset #cccccc;
+      cursor: pointer;
+    }
+
+    .dl-btn:active {
+      border: 2px inset #cccccc;
+    }
+
+    .whats-new {
+      height: 75px;
+      overflow-y: scroll;
+      background-color: #fafafa;
+      border: 1px inset #999999;
+      padding: 6px;
+      font-size: 12px;
+    }
+
+    .info-box {
+      text-align: center;
+      font-size: 11px;
+      color: #555555;
+      padding: 6px;
+    }
+
+    input[type="password"] {
+      font-family: "MS PGothic", sans-serif;
+      font-size: 13px;
+      border: 1px inset #888888;
+      padding: 4px 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 合言葉入力画面 -->
+  <table class="auth-table" id="auth-screen">
+    <tr>
+      <td class="header-cell">
+        <div class="site-title" style="font-size: 16px;">★☆ ST-30 限定配布ページ ☆★</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center; padding: 20px;">
+        このページは限定公開です。<br>
+        配布時に案内された<b>「合言葉」</b>を入力してください。<br><br>
+        <div id="err-msg" style="color: #cc0000; font-weight: bold; margin-bottom: 10px; display: none;">
+          ※ 合言葉が違います。
+        </div>
+        <form onsubmit="checkPass(event)">
+          合言葉：<input type="password" id="pass-input" size="20" autofocus>
+          <input type="submit" value="入室する" class="dl-btn">
+        </form>
+      </td>
+    </tr>
+    <tr>
+      <td style="text-align: center; background-color: #ddeeff; font-size: 11px; color: #333333;">
+        Copyright (C) 2026 かさめP / @kasame
+      </td>
+    </tr>
+  </table>
+
+  <!-- 配布ページ本体（初期状態は非表示） -->
+  <table class="main-table" id="main-screen" style="display: none;">
+    <!-- ヘッダー -->
+    <tr>
+      <td class="header-cell">
+        <div class="site-title">★☆ ST-30 配布所 ☆★</div>
+        <div style="font-size: 11px; margin-top: 4px;">Domino向け カスタムサウンドフォント公開ページ</div>
+      </td>
+    </tr>
+
+    <!-- 最終更新日・動作環境 -->
+    <tr>
+      <td class="info-box">
+        最終更新日: 2026/11/15 | 動作確認: Domino 
+      </td>
+    </tr>
+
+    <!-- 更新履歴 -->
+    <tr>
+      <td class="section-bar">■ 更新履歴</td>
+    </tr>
+    <tr>
+      <td>
+        <div class="whats-new">
+          <b>2026/11/15</b> - 配布ページを公開しました。Ver 1.2 アップロード。<br>
+        </div>
+      </td>
+    </tr>
+
+    <!-- 概要 -->
+    <tr>
+      <td class="section-bar">■ このサウンドフォントについて</td>
+    </tr>
+    <tr>
+      <td>
+        「ST-30」は、MuseScore 標準サウンドフォント「MuseScore_General」（S. Christian Collins 氏作）をベースに、元のPiano1, 2プリセットを削除し、自作ピアノ音源（Piano 1, 2）を追加したカスタム版 SF2 ファイルです。<br><br>
+        ・Domino でのMIDI打ち込み・再生用を目的として作成しました。<br>
+        ・DominoのModuleフォルダにST-30.xmlを入れ、環境設定で設定を行ってご利用ください。
+        Piano 1, 2 以外の音色（ストリングス、管楽器、ドラム等）はオリジナルのまま収録しています。（※Trumpet は ZUN風 に調整してあります）
+      </td>
+    </tr>
+
+    <!-- ダウンロード（最新版） -->
+    <tr>
+      <td class="section-bar">■ ダウンロード（最新版）</td>
+    </tr>
+    <tr>
+      <td>
+        <table class="dl-table">
+          <tr>
+            <th>ファイル名</th>
+            <td><b>ST-30 Ver1.2.zip</b>（Ver 1.2 / 約 250 MB）</td>
+          </tr>
+          <tr>
+            <th>変更・カスタム内容</th>
+            <td>
+              ・Bank 0 / Program 000〜001（Piano 1, 2）を削除し、自作ピアノ音源に差し替え<br>
+              ・Trumpet（Program 056）をZUN風に調整
+            </td>
+          </tr>
+          <tr>
+            <th>同梱ファイル</th>
+            <td>ST-30.sf2 / ST-30.xml / MuseScore_General_License.md / readme.txt</td>
+          </tr>
+          <tr>
+            <th>ダウンロード</th>
+            <td>
+              <!-- ↓ ここの href="#" の # を、GoogleドライブやGitHub Releases等の共有URLに書き換えてください -->
+              <a href="https://drive.google.com/file/d/1vaIve3q1ai6PePb8rOaRAXucKlxt4kYt/view?usp=sharing" class="dl-btn" target="_blank" rel="noopener noreferrer">▼ ダウンロードはこちら (ZIP)</a>
+              <span style="font-size: 11px; color: #cc0000; margin-left: 8px;">※解凍してご使用ください</span>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- 過去バージョン -->
+    <tr>
+      <td class="section-bar">■ 過去バージョン（Archive）</td>
+    </tr>
+    <tr>
+      <td>
+        過去のMIDIデータ再生などで旧バージョンが必要な場合はこちらからどうぞ。（※現在、過去バージョンはありません）
+        <!-- 今後バージョンアップしたら、下のコメントを外して行を増やしてください
+        <table class="old-table">
+          <tr>
+            <th style="width: 80px;">バージョン</th>
+            <th style="width: 90px;">公開日</th>
+            <th>備考・変更点</th>
+            <th style="width: 110px;">ファイル</th>
+          </tr>
+          <tr>
+            <td style="text-align: center;">Ver 1.00</td>
+            <td style="text-align: center;">2026/11/15</td>
+            <td>初期公開版</td>
+            <td style="text-align: center;"><a href="#" target="_blank" rel="noopener noreferrer">ST-30_v100.zip</a></td>
+          </tr>
+        </table>
+        -->
+      </td>
+    </tr>
+
+    <!-- ライセンス・免責 -->
+    <tr>
+      <td class="section-bar">■ 利用規約・ライセンスについて</td>
+    </tr>
+    <tr>
+      <td>
+        本ファイルはオリジナルの MuseScore_General と同様、<b>MITライセンス</b>の下で公開しています。<br>
+        ・商用、非商用を問わず無料でご利用いただけます。<br>
+        ・楽曲制作への利用、改変、再配布も自由です（再配布時は同梱のライセンス文書を保持してください）。<br><br>
+        <b>【免責事項】</b><br>
+        本データは無保証で提供されます。本ファイルの使用によって生じたいかなる不具合・損害についても、管理人は一切の責任を負いません。自己責任にてご利用ください。
+      </td>
+    </tr>
+
+    <!-- リンクについて -->
+    <tr>
+      <td class="section-bar">■ リンクについて</td>
+    </tr>
+    <tr>
+      <td>
+        当サイトは<b>リンクを知っている人のみ</b>がアクセスできます。URLを第三者に渡さないでください！
+      </td>
+    </tr>
+
+    <!-- フッター -->
+    <tr>
+      <td style="text-align: center; background-color: #ddeeff; font-size: 11px; color: #333333;">
+        Copyright (C) 2026 かさめP / @kasame All Rights Reserved.<br>
+        <a href="#">▲ ページ上部へ</a>
+      </td>
+    </tr>
+  </table>
+
+  <script>
+    // ==========================================
+    // 設定エリア：ここを好きな「合言葉」に書き換えてください
+    // ==========================================
+    const SECRET_WORD = "kasamedomi2630";
+
+    function checkPass(e) {
+      e.preventDefault();
+      const input = document.getElementById("pass-input").value.trim();
+      if (input === SECRET_WORD) {
+        document.getElementById("auth-screen").style.display = "none";
+        document.getElementById("main-screen").style.display = "table";
+      } else {
+        document.getElementById("err-msg").style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
